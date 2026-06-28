@@ -1,0 +1,100 @@
+// SVANETI - Main JavaScript
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ── Navbar scroll effect ──────────────────────────────
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.background = 'rgba(13,15,14,0.98)';
+    } else {
+      navbar.style.background = 'rgba(13,15,14,0.85)';
+    }
+  }, { passive: true });
+
+  // ── Active nav link ───────────────────────────────────
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.navbar__nav a').forEach(link => {
+    if (link.getAttribute('href') === currentPage) {
+      link.classList.add('active');
+    }
+  });
+
+  // ── Hamburger menu ────────────────────────────────────
+  const hamburger = document.querySelector('.navbar__hamburger');
+  const nav = document.querySelector('.navbar__nav');
+  if (hamburger && nav) {
+    hamburger.addEventListener('click', () => {
+      const open = nav.style.display === 'flex';
+      nav.style.display = open ? '' : 'flex';
+      nav.style.flexDirection = open ? '' : 'column';
+      nav.style.position = open ? '' : 'absolute';
+      nav.style.top = open ? '' : '100%';
+      nav.style.left = open ? '' : '0';
+      nav.style.right = open ? '' : '0';
+      nav.style.background = open ? '' : 'rgba(13,15,14,0.98)';
+      nav.style.padding = open ? '' : '1.5rem 5%';
+      nav.style.borderTop = open ? '' : '1px solid #2a2e2a';
+    });
+  }
+
+  // ── Scroll reveal ─────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+  // ── News filter buttons ───────────────────────────────
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ── Testimonial dots (static demo) ───────────────────
+  document.querySelectorAll('.testimonial__dot').forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      document.querySelectorAll('.testimonial__dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    });
+  });
+
+  // ── Contact form submit ───────────────────────────────
+  const contactForm = document.querySelector('.contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = contactForm.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = 'გაიგზავნა ✓';
+      btn.style.background = '#2a6e4a';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        contactForm.reset();
+      }, 2500);
+    });
+  }
+
+  // ── Newsletter form ───────────────────────────────────
+  const newsletterForm = document.querySelector('.newsletter-form');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = newsletterForm.querySelector('button');
+      btn.textContent = '✓ გაგზავნილია';
+      setTimeout(() => {
+        btn.textContent = 'Subscribe';
+        newsletterForm.reset();
+      }, 2000);
+    });
+  }
+
+});
